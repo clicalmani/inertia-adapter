@@ -19,7 +19,7 @@ class Middleware extends BaseMiddleware
      */
     public function handle(RequestInterface $request, ResponseInterface $response, \Closure $next) : ResponseInterface|RedirectInterface
     {
-        return $next($request, new InertiaResponse);
+        return $next($request, $response);
     }
 
     /**

@@ -42,10 +42,11 @@ class Vite extends TemplateTag
 
             foreach ($resources as $resource) {
                 if (!isset($manifest[$resource])) {
-                    $out .= sprintf(
-                        '<script type="module" src="%s"></script>',
-                        assets($resource)
-                    );
+                    // Une feuille de style ne doit jamais être chargée via <script type="module">
+                    // (le navigateur la refuse pour cause de MIME text/css).
+                    $out .= str_ends_with($resource, '.css')
+                        ? sprintf('<link rel="stylesheet" href="%s">', assets($resource))
+                        : sprintf('<script type="module" src="%s"></script>', assets($resource));
                     continue;
                 }
 
