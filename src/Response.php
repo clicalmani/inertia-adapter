@@ -90,7 +90,6 @@ class Response extends \Clicalmani\Core\Http\Response
 
         $componentData = $this->componentData->toArray();
         session()->set('__componentData', json_encode($componentData));
-        $this->sendStatus();
         $this->sendHeaders();
 
         $content = (new View(self::$rootView, ['page' => $componentData] + $this->viewData))->render();
